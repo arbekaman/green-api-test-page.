@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GREEN-API Test Page</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="browser" aria-label="GREEN-API test page">
+        <div class="browser__top">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+        </div>
+        <div class="browser__bar">
+          <span class="arrow"></span>
+          <span class="arrow arrow--right"></span>
+          <span class="reload">@</span>
+          <span class="address"></span>
+        </div>
+
+        <div class="workspace">
+          <form class="controls" id="apiForm">
+            <label>
+              <span class="sr-only">idInstance</span>
+              <input id="idInstance" name="idInstance" type="text" autocomplete="off" placeholder="idInstance" required />
+            </label>
+
+            <label>
+              <span class="sr-only">ApiTokenInstance</span>
+              <input
+                id="apiTokenInstance"
+                name="apiTokenInstance"
+                type="password"
+                autocomplete="off"
+                placeholder="ApiTokenInstance"
+                required
+              />
+            </label>
+
+            <button type="button" data-method="getSettings">getSettings</button>
+            <button type="button" data-method="getStateInstance">getStateInstance</button>
+
+            <label>
+              <span class="sr-only">Номер телефона получателя</span>
+              <input id="phoneMessage" name="phoneMessage" type="text" inputmode="numeric" placeholder="77771234567" />
+            </label>
+
+            <label>
+              <span class="sr-only">Текст сообщения</span>
+              <textarea id="messageText" name="messageText" rows="4" placeholder="Hello World!"></textarea>
+            </label>
+
+            <button type="button" data-method="sendMessage">sendMessage</button>
+
+            <label>
+              <span class="sr-only">Номер телефона для файла</span>
+              <input id="phoneFile" name="phoneFile" type="text" inputmode="numeric" placeholder="77771234567" />
+            </label>
+
+            <label>
+              <span class="sr-only">URL файла</span>
+              <input id="fileUrl" name="fileUrl" type="url" placeholder="https://my.site.com/img/horse.png" />
+            </label>
+
+            <label>
+              <span class="sr-only">Имя файла</span>
+              <input id="fileName" name="fileName" type="text" placeholder="horse.png" />
+            </label>
+
+            <button type="button" data-method="sendFileByUrl">sendFileByUrl</button>
+          </form>
+
+          <section class="response-panel">
+            <label for="response">Ответ:</label>
+            <textarea id="response" readonly spellcheck="false" aria-live="polite"></textarea>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
